@@ -2,7 +2,7 @@ import { useState, useEffect } from 'react'
 import { AlertTriangle, Clock, Info, Shield, Filter } from 'lucide-react'
 import SmartAlertCard from './SmartAlertCard'
 
-const AlertCategorization = ({ alerts = [], className = "" }) => {
+const AlertCategorization = ({ alerts = [], className = "", hasAcknowledged = false }) => {
   const [categorizedAlerts, setCategorizedAlerts] = useState({
     critical: [],
     important: [],
@@ -90,7 +90,7 @@ const AlertCategorization = ({ alerts = [], className = "" }) => {
   }
 
   return (
-    <div className={`alert-categorization ${className}`}>
+    <div className={`alert-categorization ${hasAcknowledged ? 'acknowledged' : ''} ${className}`}>
       <style jsx>{`
         .alert-categorization {
           width: 100%;
@@ -234,6 +234,34 @@ const AlertCategorization = ({ alerts = [], className = "" }) => {
           gap: 8px;
         }
 
+        /* Improved styling for acknowledged state */
+        .alert-categorization.acknowledged .category-title {
+          color: #4c51bf;
+          font-size: 1.5rem;
+          font-weight: 700;
+        }
+
+        .alert-categorization.acknowledged .section-header {
+          background: linear-gradient(135deg, #f7fafc 0%, #edf2f7 100%);
+          border: 1px solid #e2e8f0;
+          box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+        }
+
+        .alert-categorization.acknowledged .section-header.critical {
+          background: linear-gradient(135deg, #fed7d7 0%, #feb2b2 100%);
+          border-left-color: #e53e3e;
+        }
+
+        .alert-categorization.acknowledged .section-header.important {
+          background: linear-gradient(135deg, #faf089 0%, #f6e05e 100%);
+          border-left-color: #d69e2e;
+        }
+
+        .alert-categorization.acknowledged .section-header.general {
+          background: linear-gradient(135deg, #bee3f8 0%, #90cdf4 100%);
+          border-left-color: #3182ce;
+        }
+
         @media (max-width: 768px) {
           .category-header {
             flex-direction: column;
@@ -263,39 +291,41 @@ const AlertCategorization = ({ alerts = [], className = "" }) => {
           <Filter size={20} />
           Travel Alert Categories
         </div>
-        <div className="category-filters">
-          <button
-            className={`filter-button ${selectedCategory === 'all' ? 'active' : ''}`}
-            onClick={() => setSelectedCategory('all')}
-          >
-            All Alerts ({alerts.length})
-          </button>
-          <button
-            className={`filter-button ${selectedCategory === 'critical' ? 'active' : ''}`}
-            onClick={() => setSelectedCategory('critical')}
-          >
-            {getCategoryIcon('critical')}
-            Critical ({getCategoryStats('critical').total})
-          </button>
-          <button
-            className={`filter-button ${selectedCategory === 'important' ? 'active' : ''}`}
-            onClick={() => setSelectedCategory('important')}
-          >
-            {getCategoryIcon('important')}
-            Important ({getCategoryStats('important').total})
-          </button>
-          <button
-            className={`filter-button ${selectedCategory === 'general' ? 'active' : ''}`}
-            onClick={() => setSelectedCategory('general')}
-          >
-            {getCategoryIcon('general')}
-            General ({getCategoryStats('general').total})
-          </button>
-        </div>
+        {!hasAcknowledged && (
+          <div className="category-filters">
+            <button
+              className={`filter-button ${selectedCategory === 'all' ? 'active' : ''}`}
+              onClick={() => setSelectedCategory('all')}
+            >
+              All Alerts ({alerts.length})
+            </button>
+            <button
+              className={`filter-button ${selectedCategory === 'critical' ? 'active' : ''}`}
+              onClick={() => setSelectedCategory('critical')}
+            >
+              {getCategoryIcon('critical')}
+              Critical ({getCategoryStats('critical').total})
+            </button>
+            <button
+              className={`filter-button ${selectedCategory === 'important' ? 'active' : ''}`}
+              onClick={() => setSelectedCategory('important')}
+            >
+              {getCategoryIcon('important')}
+              Important ({getCategoryStats('important').total})
+            </button>
+            <button
+              className={`filter-button ${selectedCategory === 'general' ? 'active' : ''}`}
+              onClick={() => setSelectedCategory('general')}
+            >
+              {getCategoryIcon('general')}
+              General ({getCategoryStats('general').total})
+            </button>
+          </div>
+        )}
       </div>
 
-      {/* Time-sensitive alerts banner */}
-      {(getCategoryStats('critical').urgent > 0 || getCategoryStats('important').urgent > 0) && (
+      {/* Time-sensitive alerts banner - Only show if not acknowledged */}
+      {!hasAcknowledged && (getCategoryStats('critical').urgent > 0 || getCategoryStats('important').urgent > 0) && (
         <div className="time-sensitive-banner">
           <Clock size={16} />
           {getCategoryStats('critical').urgent + getCategoryStats('important').urgent} time-sensitive alerts require immediate attention

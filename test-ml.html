@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>ML Features Test</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 20px; }
+        .alert { margin: 10px 0; padding: 15px; border-radius: 8px; }
+        .critical { background: #fee2e2; border-left: 4px solid #dc2626; }
+        .important { background: #fef3c7; border-left: 4px solid #f59e0b; }
+        .general { background: #dbeafe; border-left: 4px solid #3b82f6; }
+        .risk-score { font-weight: bold; }
+    </style>
+</head>
+<body>
+    <h1>ML Enhanced Alerts Test</h1>
+    <div id="alerts"></div>
+
+    <script>
+        async function loadAlerts() {
+            try {
+                const response = await fetch('http://localhost:8000/api/alerts/NP/enhanced');
+                const alerts = await response.json();
+                
+                const container = document.getElementById('alerts');
+                container.innerHTML = '<h2>Found ' + alerts.length + ' enhanced alerts</h2>';
+                
+                alerts.slice(0, 5).forEach(alert => {
+                    const intelligence = alert.intelligence;
+                    if (!intelligence) return;
+                    
+                    const riskScore = intelligence.risk_score;
+                    const alertClass = riskScore >= 70 ? 'critical' : riskScore >= 40 ? 'important' : 'general';
+                    
+                    const div = document.createElement('div');
+                    div.className = 'alert ' + alertClass;
+                    div.innerHTML = `
+                        <div class="risk-score">Risk Score: ${riskScore}/100 (${intelligence.requirement_type})</div>
+                        <div><strong>Title:</strong> ${alert.title}</div>
+                        <div><strong>Urgency:</strong> ${intelligence.urgency_level}</div>
+                        <div><strong>Legal Category:</strong> ${intelligence.legal_category}</div>
+                        <div><strong>Confidence:</strong> ${Math.round(intelligence.confidence_score * 100)}%</div>
+                        ${intelligence.penalties.length > 0 ? '<div><strong>Penalties:</strong> ' + intelligence.penalties.join(', ') + '</div>' : ''}
+                        ${intelligence.document_requirements.length > 0 ? '<div><strong>Documents:</strong> ' + intelligence.document_requirements.join(', ') + '</div>' : ''}
+                    `;
+                    container.appendChild(div);
+                });
+            } catch (error) {
+                document.getElementById('alerts').innerHTML = '<p style="color: red;">Error: ' + error.message + '</p>';
+            }
+        }
+        
+        loadAlerts();
+    </script>
+</body>
+</html>

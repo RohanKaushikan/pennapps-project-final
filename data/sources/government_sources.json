@@ -1,0 +1,50 @@
+[
+  {
+    "name": "US State Department",
+    "url": "https://travel.state.gov",
+    "country_code": "US",
+    "source_type": "government"
+  },
+  {
+    "name": "UK Foreign Office",
+    "url": "https://www.gov.uk/foreign-travel-advice",
+    "country_code": "GB",
+    "source_type": "government"
+  },
+  {
+    "name": "Government of Canada",
+    "url": "https://travel.gc.ca",
+    "country_code": "CA",
+    "source_type": "government"
+  },
+  {
+    "name": "Australian Government",
+    "url": "https://www.smartraveller.gov.au",
+    "country_code": "AU",
+    "source_type": "government"
+  },
+  {
+    "name": "New Zealand Government",
+    "url": "https://www.safetravel.govt.nz",
+    "country_code": "NZ",
+    "source_type": "government"
+  },
+  {
+    "name": "German Foreign Office",
+    "url": "https://www.auswaertiges-amt.de/en/travel-and-security",
+    "country_code": "DE",
+    "source_type": "government"
+  },
+  {
+    "name": "French Government",
+    "url": "https://www.diplomatie.gouv.fr/en/coming-to-france/",
+    "country_code": "FR",
+    "source_type": "government"
+  },
+  {
+    "name": "Test Source (Safe)",
+    "url": "https://httpbin.org/html",
+    "country_code": "US",
+    "source_type": "generic"
+  }
+]

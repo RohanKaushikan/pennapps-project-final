@@ -1,0 +1,14 @@
+[
+  {
+    "name": "Test Source (Safe)",
+    "url": "https://httpbin.org/html",
+    "country_code": "US",
+    "source_type": "generic"
+  },
+  {
+    "name": "Example Travel Site",
+    "url": "https://example.com",
+    "country_code": "US",
+    "source_type": "generic"
+  }
+]

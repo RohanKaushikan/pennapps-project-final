@@ -5,7 +5,7 @@ import ComplianceChecklist from './ComplianceChecklist'
 import IntelligencePanel from './IntelligencePanel'
 import AlertCategorization from './AlertCategorization'
 
-const EnhancedAlertDisplay = ({ countryCode, className = "" }) => {
+const EnhancedAlertDisplay = ({ countryCode, className = "", hasAcknowledged = false }) => {
   const [enhancedAlerts, setEnhancedAlerts] = useState([])
   const [loading, setLoading] = useState(false)
   const [error, setError] = useState(null)
@@ -161,43 +161,48 @@ const EnhancedAlertDisplay = ({ countryCode, className = "" }) => {
         className="intelligence-summary"
       />
 
-      {/* Controls */}
-      <div className="controls-section">
-        <button
-          className={`control-button ${showIntelligencePanel ? 'active' : ''}`}
-          onClick={() => setShowIntelligencePanel(!showIntelligencePanel)}
-        >
-          🧠 Intelligence Panel {showIntelligencePanel ? '−' : '+'}
-        </button>
-        <button
-          className={`control-button ${showComplianceChecklist ? 'active' : ''}`}
-          onClick={() => setShowComplianceChecklist(!showComplianceChecklist)}
-        >
-          ✅ Compliance Checklist {showComplianceChecklist ? '−' : '+'}
-        </button>
-      </div>
+      {/* Controls - Only show if not acknowledged */}
+      {!hasAcknowledged && (
+        <>
+          <div className="controls-section">
+            <button
+              className={`control-button ${showIntelligencePanel ? 'active' : ''}`}
+              onClick={() => setShowIntelligencePanel(!showIntelligencePanel)}
+            >
+              🧠 Intelligence Panel {showIntelligencePanel ? '−' : '+'}
+            </button>
+            <button
+              className={`control-button ${showComplianceChecklist ? 'active' : ''}`}
+              onClick={() => setShowComplianceChecklist(!showComplianceChecklist)}
+            >
+              ✅ Compliance Checklist {showComplianceChecklist ? '−' : '+'}
+            </button>
+          </div>
 
-      {/* Intelligence Panel */}
-      {showIntelligencePanel && (
-        <IntelligencePanel
-          countryCode={countryCode}
-          className="pattern-analysis-panel"
-        />
-      )}
+          {/* Intelligence Panel */}
+          {showIntelligencePanel && (
+            <IntelligencePanel
+              countryCode={countryCode}
+              className="pattern-analysis-panel"
+            />
+          )}
 
-      {/* Compliance Checklist */}
-      {showComplianceChecklist && (
-        <ComplianceChecklist
-          countryCode={countryCode}
-          alerts={enhancedAlerts}
-          className="compliance-panel"
-        />
+          {/* Compliance Checklist */}
+          {showComplianceChecklist && (
+            <ComplianceChecklist
+              countryCode={countryCode}
+              alerts={enhancedAlerts}
+              className="compliance-panel"
+            />
+          )}
+        </>
       )}
 
       {/* Alert Categorization */}
       <AlertCategorization
         alerts={enhancedAlerts}
         className="enhanced-categorization"
+        hasAcknowledged={hasAcknowledged}
       />
     </div>
   )

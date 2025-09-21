@@ -20,6 +20,9 @@ export default function TravelWelcomeApp() {
   // Enhanced alerts state - Will be set to true after alerts load
   const [showEnhancedView, setShowEnhancedView] = useState(false)
   
+  // UI state after acknowledging alerts
+  const [hasAcknowledged, setHasAcknowledged] = useState(false)
+  
   // Location simulation state
   const [currentLocation, setCurrentLocation] = useState(null)
   const [showDemoPanel, setShowDemoPanel] = useState(false)
@@ -482,6 +485,7 @@ export default function TravelWelcomeApp() {
     // Keep enhanced view enabled and alerts tab active to show ML data
     setActiveTab('alerts')
     setShowEnhancedView(true)
+    setHasAcknowledged(true) // Mark as acknowledged for improved UI
   }
 
   // Keyboard handler for demo panel
@@ -728,10 +732,11 @@ export default function TravelWelcomeApp() {
 
         {/* Enhanced View (ML-powered) - Using full EnhancedAlertDisplay component */}
         {showEnhancedView && (
-          <div className="enhanced-view">
+          <div className={`enhanced-view ${hasAcknowledged ? 'acknowledged' : ''}`}>
             <EnhancedAlertDisplay 
               countryCode={selectedCountry} 
               className="full-enhanced-display"
+              hasAcknowledged={hasAcknowledged}
             />
           </div>
         )}
@@ -2228,6 +2233,67 @@ export default function TravelWelcomeApp() {
           margin-top: 0;
         }
 
+        /* Improved UI styles after acknowledgment */
+        .enhanced-view.acknowledged {
+          background: linear-gradient(135deg, #f8fafc 0%, #e2e8f0 100%);
+          border-radius: 20px;
+          padding: 24px;
+          box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.1);
+          border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .header.acknowledged {
+          background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+          color: white;
+          box-shadow: 0 8px 32px rgba(0, 0, 0, 0.12);
+        }
+
+        .header.acknowledged h1 {
+          color: white;
+          text-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+        }
+
+        .header.acknowledged .location {
+          color: rgba(255, 255, 255, 0.9);
+        }
+
+        .header.acknowledged .country-selector {
+          background: rgba(255, 255, 255, 0.1);
+          border: 1px solid rgba(255, 255, 255, 0.2);
+          color: white;
+          backdrop-filter: blur(10px);
+        }
+
+        .header.acknowledged .country-selector option {
+          background: #4c51bf;
+          color: white;
+        }
+
+        .tabs.acknowledged {
+          background: white;
+          border-radius: 16px;
+          padding: 6px;
+          box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+          border: 1px solid #e5e7eb;
+        }
+
+        .tab-button.acknowledged {
+          border-radius: 12px;
+          font-weight: 600;
+          transition: all 0.3s ease;
+        }
+
+        .tab-button.acknowledged.active {
+          background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+          color: white;
+          box-shadow: 0 4px 8px rgba(102, 126, 234, 0.3);
+          transform: translateY(-1px);
+        }
+
+        .content-area.acknowledged {
+          padding: 32px 20px;
+        }
+
         .enhanced-categorization {
           margin: 0;
         }
@@ -2354,10 +2420,10 @@ export default function TravelWelcomeApp() {
       </div>
 
       {/* Header */}
-      <div className="header">
+      <div className={`header ${hasAcknowledged ? 'acknowledged' : ''}`}>
         <div className="header-content">
           <div className="header-left">
-            <h1>TravelLegal</h1>
+            <h1>TravelSense</h1>
             <div className="location">
               <MapPin size={16} />
               {loading ? 'Loading...' : countryData?.name || 'Unknown Location'}
@@ -2387,40 +2453,40 @@ export default function TravelWelcomeApp() {
             )}
           </div>
           <div className="header-right">
-            <Bell size={24} />
+            {!hasAcknowledged && <Bell size={24} />}
           </div>
         </div>
       </div>
 
       {/* Navigation Tabs */}
       <div className="tabs-container">
-        <div className="tabs">
+        <div className={`tabs ${hasAcknowledged ? 'acknowledged' : ''}`}>
           <button
-            className={`tab-button ${activeTab === 'alerts' ? 'active' : ''}`}
+            className={`tab-button ${hasAcknowledged ? 'acknowledged' : ''} ${activeTab === 'alerts' ? 'active' : ''}`}
             onClick={() => setActiveTab('alerts')}
           >
             Alerts
           </button>
           <button
-            className={`tab-button ${activeTab === 'welcome' ? 'active' : ''}`}
+            className={`tab-button ${hasAcknowledged ? 'acknowledged' : ''} ${activeTab === 'welcome' ? 'active' : ''}`}
             onClick={() => setActiveTab('welcome')}
           >
             Welcome
           </button>
           <button
-            className={`tab-button ${activeTab === 'transport' ? 'active' : ''}`}
+            className={`tab-button ${hasAcknowledged ? 'acknowledged' : ''} ${activeTab === 'transport' ? 'active' : ''}`}
             onClick={() => setActiveTab('transport')}
           >
             Transport
           </button>
           <button
-            className={`tab-button ${activeTab === 'culture' ? 'active' : ''}`}
+            className={`tab-button ${hasAcknowledged ? 'acknowledged' : ''} ${activeTab === 'culture' ? 'active' : ''}`}
             onClick={() => setActiveTab('culture')}
           >
             Culture
           </button>
           <button
-            className={`tab-button ${activeTab === 'language' ? 'active' : ''}`}
+            className={`tab-button ${hasAcknowledged ? 'acknowledged' : ''} ${activeTab === 'language' ? 'active' : ''}`}
             onClick={() => setActiveTab('language')}
           >
             Language
@@ -2429,7 +2495,7 @@ export default function TravelWelcomeApp() {
       </div>
 
       {/* Content Area */}
-      <div className="content-area">
+      <div className={`content-area ${hasAcknowledged ? 'acknowledged' : ''}`}>
         {loading && <LoadingSpinner />}
         {error && <ErrorMessage message={error} />}
         {!loading && !error && renderTabContent()}
